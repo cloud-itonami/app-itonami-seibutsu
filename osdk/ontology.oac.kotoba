@@ -1,0 +1,98 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-seibutsu
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.seibutsubiodiversitycatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-seibutsu")
+  (:iri-base "https://itonami.cloud/ns/seibutsu-biodiversity-catalog#")
+
+  (class :seibutsu-biodiversity-catalog/Taxon
+    (:extends [:kotoba/Resource])
+    (:implements [:seibutsu-biodiversity-catalog/DomainGovernedArtifact])
+    (:primary-key :seibutsu-biodiversity-catalog/entityId)
+    (:required [:seibutsu-biodiversity-catalog/entityId :seibutsu-biodiversity-catalog/commonName :seibutsu-biodiversity-catalog/scientificName :seibutsu-biodiversity-catalog/rank :seibutsu-biodiversity-catalog/parentTaxonId :seibutsu-biodiversity-catalog/registeredAt])
+    (:invariant "parentTaxonId is non-null and resolves to an existing Taxon entity; no circular references are permitted.")
+    (:meaning "Enforces that a taxon's parentTaxonId must reference an already-registered Taxon."))
+
+  (class :seibutsu-biodiversity-catalog/Trait
+    (:extends [:kotoba/Resource])
+    (:implements [:seibutsu-biodiversity-catalog/DomainGovernedArtifact])
+    (:primary-key :seibutsu-biodiversity-catalog/entityId)
+    (:required [:seibutsu-biodiversity-catalog/entityId :seibutsu-biodiversity-catalog/taxonId :seibutsu-biodiversity-catalog/traitName :seibutsu-biodiversity-catalog/traitValue :seibutsu-biodiversity-catalog/matureHeightCm :seibutsu-biodiversity-catalog/derivedAt])
+    (:invariant "taxonId on a Trait must resolve to an existing Taxon; trait derivation is idempotent per (taxonId, traitName).")
+    (:meaning "Ensures traits are only derived for taxa that exist in the catalog."))
+
+  (class :seibutsu-biodiversity-catalog/Observation
+    (:extends [:kotoba/Resource])
+    (:implements [:seibutsu-biodiversity-catalog/DomainGovernedArtifact])
+    (:primary-key :seibutsu-biodiversity-catalog/entityId)
+    (:required [:seibutsu-biodiversity-catalog/entityId :seibutsu-biodiversity-catalog/taxonId :seibutsu-biodiversity-catalog/observedAt :seibutsu-biodiversity-catalog/locationName :seibutsu-biodiversity-catalog/latitude :seibutsu-biodiversity-catalog/longitude :seibutsu-biodiversity-catalog/ingestedAt])
+    (:invariant "taxonId on an Observation must resolve to an existing Taxon; observedAt must not be in the future relative to ingestedAt.")
+    (:meaning "Binds observations to valid taxa with temporal consistency."))
+
+  (class :seibutsu-biodiversity-catalog/PresetTaxon
+    (:extends [:kotoba/Resource])
+    (:implements [:seibutsu-biodiversity-catalog/DomainGovernedArtifact])
+    (:primary-key :seibutsu-biodiversity-catalog/entityId)
+    (:required [:seibutsu-biodiversity-catalog/entityId :seibutsu-biodiversity-catalog/presetName :seibutsu-biodiversity-catalog/scientificName :seibutsu-biodiversity-catalog/rank :seibutsu-biodiversity-catalog/parentPresetId :seibutsu-biodiversity-catalog/isSeeded])
+    (:invariant "Each PresetTaxon maps to at most one Taxon; re-seeding skips entries where isSeeded is true.")
+    (:meaning "Guarantees that preset seeding does not create duplicate Taxon entries."))
+
+  (class :seibutsu-biodiversity-catalog/CoverageSummary
+    (:extends [:kotoba/Resource])
+    (:implements [:seibutsu-biodiversity-catalog/DomainGovernedArtifact])
+    (:primary-key :seibutsu-biodiversity-catalog/entityId)
+    (:required [:seibutsu-biodiversity-catalog/entityId :seibutsu-biodiversity-catalog/totalTaxa :seibutsu-biodiversity-catalog/totalTraits :seibutsu-biodiversity-catalog/totalObservations :seibutsu-biodiversity-catalog/lastUpdated])
+    (:invariant "totalTaxa, totalTraits, and totalObservations on CoverageSummary must equal the live counts of their respective objectTypes.")
+    (:meaning "Maintains aggregate counts in sync with the underlying entity sets."))
+
+  (relation :seibutsu-biodiversity-catalog/taxonHasTraits
+    (:from :seibutsu-biodiversity-catalog/Taxon)
+    (:to :seibutsu-biodiversity-catalog/Trait)
+    (:foreign-key :seibutsu-biodiversity-catalog/entityId))
+
+  (relation :seibutsu-biodiversity-catalog/taxonHasObservations
+    (:from :seibutsu-biodiversity-catalog/Taxon)
+    (:to :seibutsu-biodiversity-catalog/Observation)
+    (:foreign-key :seibutsu-biodiversity-catalog/entityId))
+
+  (relation :seibutsu-biodiversity-catalog/presetTaxonMapsToTaxon
+    (:from :seibutsu-biodiversity-catalog/PresetTaxon)
+    (:to :seibutsu-biodiversity-catalog/Taxon)
+    (:foreign-key :seibutsu-biodiversity-catalog/entityId))
+
+  (action :seibutsu-biodiversity-catalog/register-taxon
+    (:target :seibutsu-biodiversity-catalog/Taxon)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new taxonomic entry with a valid parent taxon reference."))
+
+  (action :seibutsu-biodiversity-catalog/derive-traits
+    (:target :seibutsu-biodiversity-catalog/Trait)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records morphological or ecological traits for a given taxon."))
+
+  (action :seibutsu-biodiversity-catalog/ingest-observation
+    (:target :seibutsu-biodiversity-catalog/Observation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a field observation linked to a specific taxon and location."))
+
+  (action :seibutsu-biodiversity-catalog/seed-preset-taxa
+    (:target :seibutsu-biodiversity-catalog/PresetTaxon)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Bulk-loads predefined taxa from the kami-vegetation preset into the catalog, skipping duplicates."))
+
+  (action :seibutsu-biodiversity-catalog/refresh-coverage-summary
+    (:target :seibutsu-biodiversity-catalog/CoverageSummary)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates aggregate counts of taxa, traits, and observations."))
+
+)
