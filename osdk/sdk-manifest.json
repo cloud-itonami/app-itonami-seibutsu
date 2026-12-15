@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-seibutsu-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSeibutsu",
+  "ontologySha256": "6383df93551d5be9a8f52f61f823e747950f186975d897f3ef1d9416b5265059",
+  "ontologyMetadataSha256": "86dfc0b571b0901b70057e56366bee3688781ac1a5ae667abad9491243962048",
+  "sdkTreeSha256": "20a78a8ff03f109f6f8d7f8b54ff69a26d14a577869506db92f14ef47225c8f6",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b16357d92b11aa0ff65d32ce9302b9c923c9df535670040687805b38c204a84f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ccc12fbbfc0e1705d1184347c4db48aa0d5e0df5071e29c7d362c4a9a9204b50"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "63183bdbb203178099307649982e5dc88ec90a56acc7e631049331a9dd5ec980"
+    },
+    {
+      "path": "sdk/ontology/actions/deriveTraits.ts",
+      "sha256": "d38e7506d28203203deb4c759348d47b92f2d1df94fa6aafb3b39b492c96b784"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestObservation.ts",
+      "sha256": "adb4cefd2d5fa74175b881a0b8e58625dd8f72852b865330d8fde656f315467d"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshCoverageSummary.ts",
+      "sha256": "65ff4e54f09e57ea923a7b1a61f82c6409864509fd21e3913673a79fbba6d507"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTaxon.ts",
+      "sha256": "ffc794d88d0f3017273d28a14572e619fa345b81a180061338b8dd224e533587"
+    },
+    {
+      "path": "sdk/ontology/actions/seedPresetTaxa.ts",
+      "sha256": "36256f955484270ff6e4929f91945a246474f1f5faa952e3e7fdfeaedeb60fff"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "86794e31bf01b62f1871da369d63fb0c9d2c2e1678c8bc17fa88193170ebd79b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "005a311696632f02c6921a85dc58ef7b741f1872c210948f5f911211614a8fbf"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageSummary.ts",
+      "sha256": "43ed25c01ccade8cee5f380269b3fd13fbbb456f2462f70ecf9258fa2bdc517b"
+    },
+    {
+      "path": "sdk/ontology/objects/Observation.ts",
+      "sha256": "8a91c70b2ff1263e30082c0e32a5639ffaa8acae481d38efc8b0d7b7b8c609c6"
+    },
+    {
+      "path": "sdk/ontology/objects/PresetTaxon.ts",
+      "sha256": "765ff106336672b50cc6530fc298fff0bf1c57cf21ca2b141315244f82b71403"
+    },
+    {
+      "path": "sdk/ontology/objects/Taxon.ts",
+      "sha256": "097898e744ac6434e97e04d2a2256f68207620c99447c0eefae148aee32236a3"
+    },
+    {
+      "path": "sdk/ontology/objects/Trait.ts",
+      "sha256": "f7f3266e669afd8f9f5dac3b8539368c56fecd6db9b0b68f6d67a0548210830a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
