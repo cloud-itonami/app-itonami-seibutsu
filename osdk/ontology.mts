@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-seibutsu under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -90,15 +134,19 @@ export const objTaxon = defineObject({
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    commonName: str(),
     scientificName: str(),
+    commonName: str(),
     rank: str(),
     parentTaxonId: str(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isPreset: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -117,12 +165,16 @@ export const objTrait = defineObject({
     taxonId: str(),
     traitName: str(),
     traitValue: str(),
-    matureHeightCm: dbl(),
+    heightRangeMinCm: dbl(),
+    heightRangeMaxCm: dbl(),
     derivedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -140,14 +192,17 @@ export const objObservation = defineObject({
     entityId: str(),
     taxonId: str(),
     observedAt: ts(),
-    locationName: str(),
     latitude: dbl(),
     longitude: dbl(),
+    notes: str(),
     ingestedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,21 +212,24 @@ export const objPresetTaxon = defineObject({
   apiName: "PresetTaxon",
   displayName: "Preset Taxon",
   pluralDisplayName: "Preset Taxons",
-  description: "A predefined taxon entry from the kami-vegetation preset, used for bulk seeding.",
+  description: "A seed taxon definition from the kami-vegetation preset used for initial catalog population.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    presetName: str(),
     scientificName: str(),
+    commonName: str(),
     rank: str(),
-    parentPresetId: str(),
-    isSeeded: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    parentScientificName: str(),
+    traitsJson: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,7 +239,7 @@ export const objCoverageSummary = defineObject({
   apiName: "CoverageSummary",
   displayName: "Coverage Summary",
   pluralDisplayName: "Coverage Summarys",
-  description: "An aggregate record summarizing the count and status of catalog entries.",
+  description: "An aggregated summary of catalog coverage including counts of taxa, traits, and observations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -190,18 +248,22 @@ export const objCoverageSummary = defineObject({
     totalTaxa: int(),
     totalTraits: int(),
     totalObservations: int(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastRefreshedAt: ts(),
+    isStale: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkTaxonHasTraits = defineLink({
-  apiName: "taxonHasTraits",
+export const linkTaxonHasTrait = defineLink({
+  apiName: "taxonHasTrait",
   one: {
     object: objTaxon,
     metadata: {
@@ -223,8 +285,8 @@ export const linkTaxonHasTraits = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTaxonHasObservations = defineLink({
-  apiName: "taxonHasObservations",
+export const linkTaxonHasObservation = defineLink({
+  apiName: "taxonHasObservation",
   one: {
     object: objTaxon,
     metadata: {
@@ -246,14 +308,14 @@ export const linkTaxonHasObservations = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPresetTaxonMapsToTaxon = defineLink({
-  apiName: "presetTaxonMapsToTaxon",
+export const linkPresetTaxonResolvesToTaxon = defineLink({
+  apiName: "presetTaxonResolvesToTaxon",
   one: {
     object: objPresetTaxon,
     metadata: {
-      apiName: "seededTaxa",
-      displayName: "seededTaxa",
-      pluralDisplayName: "seededTaxa",
+      apiName: "resolvedTaxa",
+      displayName: "resolvedTaxa",
+      pluralDisplayName: "resolvedTaxa",
       visibility: "NORMAL",
     },
   },
@@ -269,16 +331,85 @@ export const linkPresetTaxonMapsToTaxon = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkCoverageSummarizesTaxa = defineLink({
+  apiName: "coverageSummarizesTaxa",
+  one: {
+    object: objCoverageSummary,
+    metadata: {
+      apiName: "summarizedTaxa",
+      displayName: "summarizedTaxa",
+      pluralDisplayName: "summarizedTaxa",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTaxon,
+    metadata: {
+      apiName: "sourceSummary",
+      displayName: "sourceSummary",
+      pluralDisplayName: "sourceSummary",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "seibutsuBiodiversityCatalogToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "seibutsuBiodiversityCatalogGovernedRecords",
+      displayName: "seibutsuBiodiversityCatalogGovernedRecords",
+      pluralDisplayName: "seibutsuBiodiversityCatalogGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTaxon,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "seibutsuBiodiversityCatalogToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "seibutsuBiodiversityCatalogDomainItems",
+      displayName: "seibutsuBiodiversityCatalogDomainItems",
+      pluralDisplayName: "seibutsuBiodiversityCatalogDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTaxon,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterTaxon = defineCreateObjectAction({
   objectType: objTaxon,
   apiName: "register-taxon",
   displayName: "Register Taxon",
-  description: "Registers a new taxonomic entry with a valid parent taxon reference.",
+  description: "Registers a new taxonomic entry with a parent taxon reference, enforcing hierarchy integrity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    commonName: reqStr(),
     scientificName: reqStr(),
+    commonName: reqStr(),
     rank: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -292,7 +423,7 @@ export const actionDeriveTraits = defineCreateObjectAction({
   objectType: objTrait,
   apiName: "derive-traits",
   displayName: "Derive Traits",
-  description: "Records morphological or ecological traits for a given taxon.",
+  description: "Derives and records morphological or ecological traits for a given taxon.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -311,13 +442,13 @@ export const actionIngestObservation = defineCreateObjectAction({
   objectType: objObservation,
   apiName: "ingest-observation",
   displayName: "Ingest Observation",
-  description: "Records a field observation linked to a specific taxon and location.",
+  description: "Records a field observation linking a taxon to a geographic location and timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     taxonId: reqStr(),
     observedAt: reqTs(),
-    locationName: reqStr(),
+    latitude: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -330,12 +461,12 @@ export const actionSeedPresetTaxa = defineCreateObjectAction({
   objectType: objPresetTaxon,
   apiName: "seed-preset-taxa",
   displayName: "Seed Preset Taxa",
-  description: "Bulk-loads predefined taxa from the kami-vegetation preset into the catalog, skipping duplicates.",
+  description: "Loads the kami-vegetation preset taxa (7 families and 4 phyla) into the catalog, skipping duplicates.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    presetName: reqStr(),
     scientificName: reqStr(),
+    commonName: reqStr(),
     rank: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -349,7 +480,7 @@ export const actionRefreshCoverageSummary = defineCreateObjectAction({
   objectType: objCoverageSummary,
   apiName: "refresh-coverage-summary",
   displayName: "Refresh Coverage Summary",
-  description: "Recalculates aggregate counts of taxa, traits, and observations.",
+  description: "Recomputes aggregate counts of taxa, traits, and observations across the catalog.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),

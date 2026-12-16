@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Taxon } from './Taxon.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,21 +17,33 @@ import type {
 
 export namespace CoverageSummary {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
+    | 'isStale'
+    | 'lastRefreshedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'totalObservations'
     | 'totalTaxa'
     | 'totalTraits'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly summarizedTaxa: Taxon.ObjectSet;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,9 +77,27 @@ export namespace CoverageSummary {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'IsStale'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly isStale: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastRefreshedAt'
+     */
+    readonly lastRefreshedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,7 +158,7 @@ export interface CoverageSummary extends $ObjectTypeDefinition {
     strictProps: CoverageSummary.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageSummary';
-    description: 'An aggregate record summarizing the count and status of catalog entries.';
+    description: 'An aggregated summary of catalog coverage including counts of taxa, traits, and observations.';
     displayName: 'Coverage Summary';
     icon: {
       type: 'blueprint';
@@ -136,16 +167,24 @@ export interface CoverageSummary extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      summarizedTaxa: $ObjectMetadata.Link<Taxon, true>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +218,27 @@ export interface CoverageSummary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'IsStale'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isStale: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastRefreshedAt'
+       */
+      lastRefreshedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

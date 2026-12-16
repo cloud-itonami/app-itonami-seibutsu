@@ -17,6 +17,7 @@ import type {
 
 export namespace Observation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,9 +25,11 @@ export namespace Observation {
     | 'governanceStatus'
     | 'ingestedAt'
     | 'latitude'
-    | 'locationName'
     | 'longitude'
+    | 'notes'
     | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'taxonId'
     | 'updatedAt'
     | 'validationDigest';
@@ -36,6 +39,12 @@ export namespace Observation {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +90,33 @@ export namespace Observation {
     /**
      *   property status: active
      *
-     *   display name: 'LocationName'
-     */
-    readonly locationName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'Longitude'
      */
     readonly longitude: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'Notes'
+     */
+    readonly notes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ObservedAt'
      */
     readonly observedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,10 +174,10 @@ export interface Observation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentTaxon: $ObjectMetadata.Link<Taxon, false>;
@@ -165,6 +186,12 @@ export interface Observation extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +237,33 @@ export interface Observation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocationName'
-       */
-      locationName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Longitude'
        */
       longitude: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'Notes'
+       */
+      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ObservedAt'
        */
       observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

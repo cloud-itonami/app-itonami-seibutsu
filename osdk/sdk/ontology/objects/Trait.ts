@@ -17,13 +17,17 @@ import type {
 
 export namespace Trait {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'derivedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'matureHeightCm'
+    | 'heightRangeMaxCm'
+    | 'heightRangeMinCm'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'taxonId'
     | 'traitName'
     | 'traitValue'
@@ -35,6 +39,12 @@ export namespace Trait {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +84,27 @@ export namespace Trait {
     /**
      *   property status: active
      *
-     *   display name: 'MatureHeightCm'
+     *   display name: 'HeightRangeMaxCm'
      */
-    readonly matureHeightCm: $PropType['double'] | undefined;
+    readonly heightRangeMaxCm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'HeightRangeMinCm'
+     */
+    readonly heightRangeMinCm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,10 +174,10 @@ export interface Trait extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentTaxon: $ObjectMetadata.Link<Taxon, false>;
@@ -158,6 +186,12 @@ export interface Trait extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +231,27 @@ export interface Trait extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatureHeightCm'
+       *   display name: 'HeightRangeMaxCm'
        */
-      matureHeightCm: $PropertyDef<'double', 'nullable', 'single'>;
+      heightRangeMaxCm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'HeightRangeMinCm'
+       */
+      heightRangeMinCm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
