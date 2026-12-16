@@ -2,7 +2,7 @@
   "actionTypes": {
     "derive-traits": {
       "apiName": "derive-traits",
-      "description": "Records morphological or ecological traits for a given taxon.",
+      "description": "Derives and records morphological or ecological traits for a given taxon.",
       "displayName": "Derive Traits",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,12 +118,39 @@
             }
           }
         },
-        "matureHeightCm": {
+        "heightRangeMaxCm": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "MatureHeightCm",
+          "displayName": "HeightRangeMaxCm",
+          "required": false,
+          "typeClasses": []
+        },
+        "heightRangeMinCm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HeightRangeMinCm",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +205,7 @@
     },
     "ingest-observation": {
       "apiName": "ingest-observation",
-      "description": "Records a field observation linked to a specific taxon and location.",
+      "description": "Records a field observation linking a taxon to a geographic location and timestamp.",
       "displayName": "Ingest Observation",
       "operations": [
         {
@@ -178,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -282,15 +327,6 @@
           },
           "description": "",
           "displayName": "Latitude",
-          "required": false,
-          "typeClasses": []
-        },
-        "locationName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LocationName",
           "required": true,
           "typeClasses": []
         },
@@ -303,6 +339,15 @@
           "required": false,
           "typeClasses": []
         },
+        "notes": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Notes",
+          "required": false,
+          "typeClasses": []
+        },
         "observedAt": {
           "dataType": {
             "type": "timestamp"
@@ -310,6 +355,24 @@
           "description": "",
           "displayName": "ObservedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "taxonId": {
@@ -345,7 +408,7 @@
     },
     "refresh-coverage-summary": {
       "apiName": "refresh-coverage-summary",
-      "description": "Recalculates aggregate counts of taxa, traits, and observations.",
+      "description": "Recomputes aggregate counts of taxa, traits, and observations across the catalog.",
       "displayName": "Refresh Coverage Summary",
       "operations": [
         {
@@ -354,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,12 +515,39 @@
             }
           }
         },
-        "lastUpdated": {
+        "isStale": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsStale",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastRefreshedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastRefreshedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +602,7 @@
     },
     "register-taxon": {
       "apiName": "register-taxon",
-      "description": "Registers a new taxonomic entry with a valid parent taxon reference.",
+      "description": "Registers a new taxonomic entry with a parent taxon reference, enforcing hierarchy integrity.",
       "displayName": "Register Taxon",
       "operations": [
         {
@@ -512,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "commonName": {
           "dataType": {
             "type": "string"
@@ -610,6 +718,24 @@
             }
           }
         },
+        "isPreset": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPreset",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "parentTaxonId": {
           "dataType": {
             "type": "string"
@@ -634,6 +760,15 @@
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +805,7 @@
     },
     "seed-preset-taxa": {
       "apiName": "seed-preset-taxa",
-      "description": "Bulk-loads predefined taxa from the kami-vegetation preset into the catalog, skipping duplicates.",
+      "description": "Loads the kami-vegetation preset taxa (7 families and 4 phyla) into the catalog, skipping duplicates.",
       "displayName": "Seed Preset Taxa",
       "operations": [
         {
@@ -679,6 +814,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "commonName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CommonName",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,31 +921,22 @@
             }
           }
         },
-        "isSeeded": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSeeded",
-          "required": false,
-          "typeClasses": []
-        },
-        "parentPresetId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ParentPresetId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "presetName": {
+        "parentScientificName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PresetName",
-          "required": true,
+          "displayName": "ParentScientificName",
+          "required": false,
           "typeClasses": []
         },
         "rank": {
@@ -804,6 +948,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "scientificName": {
           "dataType": {
             "type": "string"
@@ -811,6 +964,15 @@
           "description": "",
           "displayName": "ScientificName",
           "required": true,
+          "typeClasses": []
+        },
+        "traitsJson": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TraitsJson",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -838,129 +1000,130 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-seibutsu under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageSummary": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "summarizedTaxa",
+          "cardinality": "MANY",
+          "displayName": "summarizedTaxa",
+          "linkTypeRid": "ri.CoverageSummary.coverage-summarizes-taxa.Taxon",
+          "objectTypeApiName": "Taxon",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "CoverageSummary",
         "datasources": [],
-        "description": "An aggregate record summarizing the count and status of catalog entries.",
+        "description": "An aggregated summary of catalog coverage including counts of taxa, traits, and observations.",
         "displayName": "Coverage Summary",
         "icon": {
           "color": "#2D72D2",
@@ -970,6 +1133,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageSummary.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1030,12 +1205,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "isStale": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsStale",
+            "rid": "ri.CoverageSummary.isStale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastRefreshedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CoverageSummary.lastUpdated",
+            "displayName": "LastRefreshedAt",
+            "rid": "ri.CoverageSummary.lastRefreshedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageSummary.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageSummary.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1112,7 +1323,7 @@
     "Observation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1125,7 +1336,7 @@
           "cardinality": "ONE",
           "displayName": "parentTaxon",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Taxon.taxon-has-observations.Observation",
+          "linkTypeRid": "ri.Taxon.taxon-has-observation.Observation",
           "objectTypeApiName": "Taxon",
           "status": "ACTIVE"
         }
@@ -1144,6 +1355,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Observation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1228,18 +1451,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "locationName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LocationName",
-            "rid": "ri.Observation.locationName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "longitude": {
             "dataType": {
               "type": "double"
@@ -1252,12 +1463,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "notes": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Notes",
+            "rid": "ri.Observation.notes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "observedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "ObservedAt",
             "rid": "ri.Observation.observedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Observation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Observation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1310,7 +1557,7 @@
     "PresetTaxon": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1319,10 +1566,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "seededTaxa",
+          "apiName": "resolvedTaxa",
           "cardinality": "MANY",
-          "displayName": "seededTaxa",
-          "linkTypeRid": "ri.PresetTaxon.preset-taxon-maps-to-taxon.Taxon",
+          "displayName": "resolvedTaxa",
+          "linkTypeRid": "ri.PresetTaxon.preset-taxon-resolves-to-taxon.Taxon",
           "objectTypeApiName": "Taxon",
           "status": "ACTIVE"
         }
@@ -1331,7 +1578,7 @@
         "aliases": [],
         "apiName": "PresetTaxon",
         "datasources": [],
-        "description": "A predefined taxon entry from the kami-vegetation preset, used for bulk seeding.",
+        "description": "A seed taxon definition from the kami-vegetation preset used for initial catalog population.",
         "displayName": "Preset Taxon",
         "icon": {
           "color": "#2D72D2",
@@ -1341,6 +1588,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PresetTaxon.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "commonName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CommonName",
+            "rid": "ri.PresetTaxon.commonName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1401,36 +1672,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSeeded": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSeeded",
-            "rid": "ri.PresetTaxon.isSeeded",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PresetTaxon.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentPresetId": {
+          "parentScientificName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParentPresetId",
-            "rid": "ri.PresetTaxon.parentPresetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "presetName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PresetName",
-            "rid": "ri.PresetTaxon.presetName",
+            "displayName": "ParentScientificName",
+            "rid": "ri.PresetTaxon.parentScientificName",
             "status": {
               "type": "active"
             },
@@ -1449,12 +1708,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PresetTaxon.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "scientificName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ScientificName",
             "rid": "ri.PresetTaxon.scientificName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "traitsJson": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TraitsJson",
+            "rid": "ri.PresetTaxon.traitsJson",
             "status": {
               "type": "active"
             },
@@ -1495,7 +1778,7 @@
     "Taxon": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1507,7 +1790,7 @@
           "apiName": "traits",
           "cardinality": "MANY",
           "displayName": "traits",
-          "linkTypeRid": "ri.Taxon.taxon-has-traits.Trait",
+          "linkTypeRid": "ri.Taxon.taxon-has-trait.Trait",
           "objectTypeApiName": "Trait",
           "status": "ACTIVE"
         },
@@ -1515,7 +1798,7 @@
           "apiName": "observations",
           "cardinality": "MANY",
           "displayName": "observations",
-          "linkTypeRid": "ri.Taxon.taxon-has-observations.Observation",
+          "linkTypeRid": "ri.Taxon.taxon-has-observation.Observation",
           "objectTypeApiName": "Observation",
           "status": "ACTIVE"
         },
@@ -1524,8 +1807,35 @@
           "cardinality": "ONE",
           "displayName": "sourcePreset",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PresetTaxon.preset-taxon-maps-to-taxon.Taxon",
+          "linkTypeRid": "ri.PresetTaxon.preset-taxon-resolves-to-taxon.Taxon",
           "objectTypeApiName": "PresetTaxon",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceSummary",
+          "cardinality": "ONE",
+          "displayName": "sourceSummary",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CoverageSummary.coverage-summarizes-taxa.Taxon",
+          "objectTypeApiName": "CoverageSummary",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.seibutsu-biodiversity-catalog-to-repository-anchor.Taxon",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.seibutsu-biodiversity-catalog-to-canonical-parent.Taxon",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1543,6 +1853,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Taxon.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "commonName": {
             "dataType": {
               "type": "string"
@@ -1615,6 +1937,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isPreset": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPreset",
+            "rid": "ri.Taxon.isPreset",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Taxon.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "parentTaxonId": {
             "dataType": {
               "type": "string"
@@ -1645,6 +1991,18 @@
             },
             "displayName": "RegisteredAt",
             "rid": "ri.Taxon.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Taxon.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1697,7 +2055,7 @@
     "Trait": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1710,7 +2068,7 @@
           "cardinality": "ONE",
           "displayName": "parentTaxon",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Taxon.taxon-has-traits.Trait",
+          "linkTypeRid": "ri.Taxon.taxon-has-trait.Trait",
           "objectTypeApiName": "Taxon",
           "status": "ACTIVE"
         }
@@ -1729,6 +2087,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Trait.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1801,12 +2171,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matureHeightCm": {
+          "heightRangeMaxCm": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "MatureHeightCm",
-            "rid": "ri.Trait.matureHeightCm",
+            "displayName": "HeightRangeMaxCm",
+            "rid": "ri.Trait.heightRangeMaxCm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "heightRangeMinCm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "HeightRangeMinCm",
+            "rid": "ri.Trait.heightRangeMinCm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Trait.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Trait.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1879,54 +2285,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "seibutsuBiodiversityCatalogGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "seibutsuBiodiversityCatalogGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.seibutsu-biodiversity-catalog-to-repository-anchor.Taxon",
+          "objectTypeApiName": "Taxon",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "seibutsuBiodiversityCatalogDomainItems",
+          "cardinality": "MANY",
+          "displayName": "seibutsuBiodiversityCatalogDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.seibutsu-biodiversity-catalog-to-canonical-parent.Taxon",
+          "objectTypeApiName": "Taxon",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSeibutsu",
-    "description": "Ontology for managing biological taxa, traits, and field observations within a local-first biodiversity catalog application.",
+    "description": "Ontology for biological taxonomy, traits, and field observations in the Itonami Seibutsu biodiversity catalog application.",
     "displayName": "Seibutsu Biodiversity Catalog",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-seibutsu-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

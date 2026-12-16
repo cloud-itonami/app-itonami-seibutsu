@@ -17,24 +17,39 @@ import type {
 
 export namespace PresetTaxon {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'commonName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSeeded'
-    | 'parentPresetId'
-    | 'presetName'
+    | 'ontologyVerificationState'
+    | 'parentScientificName'
     | 'rank'
+    | 'repositoryAnchorId'
     | 'scientificName'
+    | 'traitsJson'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly seededTaxa: Taxon.ObjectSet;
+    readonly resolvedTaxa: Taxon.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommonName'
+     */
+    readonly commonName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +83,15 @@ export namespace PresetTaxon {
     /**
      *   property status: active
      *
-     *   display name: 'IsSeeded'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSeeded: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentPresetId'
+     *   display name: 'ParentScientificName'
      */
-    readonly parentPresetId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PresetName'
-     */
-    readonly presetName: $PropType['string'] | undefined;
+    readonly parentScientificName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +101,21 @@ export namespace PresetTaxon {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ScientificName'
      */
     readonly scientificName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TraitsJson'
+     */
+    readonly traitsJson: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface PresetTaxon extends $ObjectTypeDefinition {
     strictProps: PresetTaxon.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PresetTaxon';
-    description: 'A predefined taxon entry from the kami-vegetation preset, used for bulk seeding.';
+    description: 'A seed taxon definition from the kami-vegetation preset used for initial catalog population.';
     displayName: 'Preset Taxon';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface PresetTaxon extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      seededTaxa: $ObjectMetadata.Link<Taxon, true>;
+      resolvedTaxa: $ObjectMetadata.Link<Taxon, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommonName'
+       */
+      commonName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +224,15 @@ export interface PresetTaxon extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSeeded'
+       *   display name: 'OntologyVerificationState'
        */
-      isSeeded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentPresetId'
+       *   display name: 'ParentScientificName'
        */
-      parentPresetId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PresetName'
-       */
-      presetName: $PropertyDef<'string', 'nullable', 'single'>;
+      parentScientificName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +242,21 @@ export interface PresetTaxon extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ScientificName'
        */
       scientificName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TraitsJson'
+       */
+      traitsJson: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

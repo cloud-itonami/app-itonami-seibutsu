@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deriveTraits {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,11 +53,29 @@ export namespace deriveTraits {
       nullable: false;
       type: 'string';
     };
-    matureHeightCm: {
-      displayName: 'MatureHeightCm';
+    heightRangeMaxCm: {
+      displayName: 'HeightRangeMaxCm';
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    heightRangeMinCm: {
+      displayName: 'HeightRangeMinCm';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     taxonId: {
       displayName: 'TaxonId';
@@ -86,9 +110,11 @@ export namespace deriveTraits {
   };
 
   /**
-   * Records morphological or ecological traits for a given taxon.
+   * Derives and records morphological or ecological traits for a given taxon.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly derivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -101,7 +127,13 @@ export namespace deriveTraits {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly matureHeightCm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly heightRangeMaxCm?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly heightRangeMinCm?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly taxonId: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace deriveTraits {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records morphological or ecological traits for a given taxon.
+     * Derives and records morphological or ecological traits for a given taxon.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deriveTraits.Params,
@@ -132,19 +164,23 @@ export namespace deriveTraits {
 }
 
 /**
- * Records morphological or ecological traits for a given taxon.
+ * Derives and records morphological or ecological traits for a given taxon.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [derivedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [matureHeightCm]
+ * @param {ActionParam.PrimitiveType<"double">} [heightRangeMaxCm]
+ * @param {ActionParam.PrimitiveType<"double">} [heightRangeMinCm]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} taxonId
  * @param {ActionParam.PrimitiveType<"string">} traitName
  * @param {ActionParam.PrimitiveType<"string">} traitValue
@@ -154,7 +190,7 @@ export namespace deriveTraits {
 export interface deriveTraits extends ActionDefinition<deriveTraits.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deriveTraits';
-    description: 'Records morphological or ecological traits for a given taxon.';
+    description: 'Derives and records morphological or ecological traits for a given taxon.';
     displayName: 'Derive Traits';
     modifiedEntities: {
       Trait: {
